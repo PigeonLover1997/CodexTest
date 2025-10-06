@@ -1,0 +1,26 @@
+# Gradle関連ファイル（ビルド時に自動生成されるため除外）
+.gradle/          # Gradleのキャッシュディレクトリ
+build/            # コンパイル済みクラスファイルやJARファイル
+!gradle/wrapper/gradle-wrapper.jar  # Gradle Wrapperは含める（環境統一のため）
+
+# IDE関連ファイル（開発者ごとに異なる設定のため除外）
+.idea/            # IntelliJ IDEAの設定ファイル
+.vscode/          # Visual Studio Codeの設定ファイル
+*.iml             # IntelliJ IDEAのモジュールファイル
+*.ipr             # IntelliJ IDEAのプロジェクトファイル
+*.iws             # IntelliJ IDEAのワークスペースファイル
+
+# OS関連ファイル（OSが自動生成するファイルのため除外）
+.DS_Store         # macOSが作成するメタデータファイル
+Thumbs.db         # Windowsが作成するサムネイルキャッシュ
+
+# ログファイル（実行時に生成されるため除外）
+*.log
+
+# 一時ファイル（エディタやツールが作成する一時ファイルのため除外）
+*.tmp
+*.swp             # Vimの一時ファイル
+*~                # エディタのバックアップファイル
+
+# 入れ子のCodexTestディレクトリ（混乱を避けるため除外）
+CodexTest/
