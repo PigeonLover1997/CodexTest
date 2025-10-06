@@ -2,6 +2,8 @@ plugins {
     id 'java'
     id 'org.springframework.boot' version '3.3.3'
     id 'io.spring.dependency-management' version '1.1.6'
+    id 'com.diffplug.spotless' version '6.25.0'
+    // Checkstyleは後で追加予定
 }
 
 group = 'com.example'
@@ -9,7 +11,7 @@ version = '0.0.1-SNAPSHOT'
 
 java {
     toolchain {
-        // 開発環境が Java 21 のため、ツールチェーンも 21 に合わせます
+        // 実際の開発環境に合わせてJava 21を使用
         languageVersion = JavaLanguageVersion.of(21)
     }
 }
@@ -31,3 +33,18 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
 }
+
+// Spotless設定: コードフォーマットの自動化
+spotless {
+    java {
+        // Google Java Formatを使用
+        googleJavaFormat('1.22.0')
+        // 不要なimportを削除
+        removeUnusedImports()
+        // ファイル末尾の改行を統一
+        endWithNewline()
+    }
+}
+
+// Checkstyle設定は後で追加予定
+// 今回はSpotlessによるフォーマット統一を優先
